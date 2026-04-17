@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "SAML SSO Demo";
+}
+
+<div class="py-4">
+    <h1 class="display-5 mb-3">Minimal SAML SSO through Microsoft Entra ID</h1>
+    <p class="lead">
+        Demo flow: redirect to Entra ID, receive the SAML Response, create a local cookie session, and display the resulting claims.
+    </p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Profile">Open profile</a>
+            <a class="btn btn-outline-secondary" asp-controller="Auth" asp-action="Logout">Logout</a>
+        </div>
+    }
+    else
+    {
+        <a class="btn btn-primary" asp-controller="Auth" asp-action="Login">Login with Microsoft Entra ID</a>
+    }
+
+    <hr class="my-4" />
+
+    <p class="mb-1"><strong>Before testing:</strong></p>
+    <ul>
+        <li>Set the correct tenant metadata URL in <code>appsettings.json</code>.</li>
+        <li>Configure Entra ID with <code>https://localhost:5001/SamlSsoDemo</code> as Entity ID.</li>
+        <li>Configure <code>https://localhost:5001/Auth/AssertionConsumerService</code> as Reply URL.</li>
+    </ul>
+</div>

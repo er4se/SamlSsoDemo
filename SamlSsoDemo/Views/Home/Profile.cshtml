@@ -1,0 +1,35 @@
+@model IEnumerable<System.Security.Claims.Claim>
+
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h2 mb-1">Authenticated user claims</h1>
+            <p class="text-muted mb-0">This page is protected by cookie authentication and only opens after a successful SAML round-trip.</p>
+        </div>
+        <a class="btn btn-outline-secondary" asp-controller="Auth" asp-action="Logout">Logout</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Type</th>
+                    <th scope="col">Value</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var claim in Model)
+            {
+                <tr>
+                    <td><code>@claim.Type</code></td>
+                    <td>@claim.Value</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
